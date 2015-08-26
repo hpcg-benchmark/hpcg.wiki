@@ -1,0 +1,1 @@
+![HPCG Logo](http://www.hpcg-benchmark.org/images/header.png)
