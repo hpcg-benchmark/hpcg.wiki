@@ -1,0 +1,21 @@
+var searchData=
+[
+  ['cg',['CG',['../CG_8cpp_a216925ba68b21d213052f3ab68fa5644.html#a216925ba68b21d213052f3ab68fa5644',1,'CG.cpp']]],
+  ['cg_5fref',['CG_ref',['../CG__ref_8cpp_aefe22b3242e00655bcb0b22ea56d7239.html#aefe22b3242e00655bcb0b22ea56d7239',1,'CG_ref.cpp']]],
+  ['checkproblem',['CheckProblem',['../CheckProblem_8cpp_a7ccaaad590c428d682b5583461793b3c.html#a7ccaaad590c428d682b5583461793b3c',1,'CheckProblem.cpp']]],
+  ['computedotproduct',['ComputeDotProduct',['../ComputeDotProduct_8cpp_a76387b162d5deb3faa124ae3adcc56fe.html#a76387b162d5deb3faa124ae3adcc56fe',1,'ComputeDotProduct.cpp']]],
+  ['computedotproduct_5fref',['ComputeDotProduct_ref',['../ComputeDotProduct__ref_8cpp_a819eaf3833a71ab69d3a1845ba5f7202.html#a819eaf3833a71ab69d3a1845ba5f7202',1,'ComputeDotProduct_ref.cpp']]],
+  ['computemg',['ComputeMG',['../ComputeMG_8cpp_ab22f640a352b269b523f4f26859dd559.html#ab22f640a352b269b523f4f26859dd559',1,'ComputeMG.cpp']]],
+  ['computeprolongation_5fref',['ComputeProlongation_ref',['../ComputeProlongation__ref_8cpp_a249103e6fca9da3db22b6f04d020d7d3.html#a249103e6fca9da3db22b6f04d020d7d3',1,'ComputeProlongation_ref.cpp']]],
+  ['computerankofmatrixrow',['ComputeRankOfMatrixRow',['../Geometry_8hpp_a6422db7d64b3e46997e53b0cb7973295.html#a6422db7d64b3e46997e53b0cb7973295',1,'Geometry.hpp']]],
+  ['computeresidual',['ComputeResidual',['../ComputeResidual_8cpp_a6a43c08095e05dd9e32248c60da4d40c.html#a6a43c08095e05dd9e32248c60da4d40c',1,'ComputeResidual.cpp']]],
+  ['computerestriction_5fref',['ComputeRestriction_ref',['../ComputeRestriction__ref_8cpp_aa3bcdb6352d16a7a3ed5f462f5087412.html#aa3bcdb6352d16a7a3ed5f462f5087412',1,'ComputeRestriction_ref.cpp']]],
+  ['computespmv',['ComputeSPMV',['../ComputeSPMV_8cpp_a292adaade309f558ecdc105babafedb1.html#a292adaade309f558ecdc105babafedb1',1,'ComputeSPMV.cpp']]],
+  ['computespmv_5fref',['ComputeSPMV_ref',['../ComputeSPMV__ref_8cpp_a186a3ca182e53af1b5a15e599e5700c5.html#a186a3ca182e53af1b5a15e599e5700c5',1,'ComputeSPMV_ref.cpp']]],
+  ['computesymgs',['ComputeSYMGS',['../ComputeSYMGS_8cpp_a127e25f705e7d9811f59a30409f7296e.html#a127e25f705e7d9811f59a30409f7296e',1,'ComputeSYMGS.cpp']]],
+  ['computesymgs_5fref',['ComputeSYMGS_ref',['../ComputeSYMGS__ref_8cpp_a005d01514716c1b4d1df34c9be09d5bd.html#a005d01514716c1b4d1df34c9be09d5bd',1,'ComputeSYMGS_ref.cpp']]],
+  ['computewaxpby',['ComputeWAXPBY',['../ComputeWAXPBY_8cpp_a41862f9ef77ab26e0a6d24c1ddd20baf.html#a41862f9ef77ab26e0a6d24c1ddd20baf',1,'ComputeWAXPBY.cpp']]],
+  ['computewaxpby_5fref',['ComputeWAXPBY_ref',['../ComputeWAXPBY__ref_8cpp_a0418589163f170779baaf4fefe696d7a.html#a0418589163f170779baaf4fefe696d7a',1,'ComputeWAXPBY_ref.cpp']]],
+  ['copymatrixdiagonal',['CopyMatrixDiagonal',['../SparseMatrix_8hpp_a30acb3442733f030b62301aa2523c2b2.html#a30acb3442733f030b62301aa2523c2b2',1,'SparseMatrix.hpp']]],
+  ['copyvector',['CopyVector',['../Vector_8hpp_a7a280ef2c709511d65a8d175233d4bb0.html#a7a280ef2c709511d65a8d175233d4bb0',1,'Vector.hpp']]]
+];

@@ -1,0 +1,6 @@
+var searchData=
+[
+  ['testcg',['TestCG',['../TestCG_8cpp_af406bcc7b65c52845651359bdd6fd697.html#af406bcc7b65c52845651359bdd6fd697',1,'TestCG(SparseMatrix &amp;A, CGData &amp;data, Vector &amp;b, Vector &amp;x, TestCGData &amp;testcg_data):&#160;TestCG.cpp'],['../TestCG_8hpp_af406bcc7b65c52845651359bdd6fd697.html#af406bcc7b65c52845651359bdd6fd697',1,'TestCG(SparseMatrix &amp;A, CGData &amp;data, Vector &amp;b, Vector &amp;x, TestCGData &amp;testcg_data):&#160;TestCG.cpp']]],
+  ['testnorms',['TestNorms',['../TestNorms_8cpp_ac2eb5ddaa55cebf4ef57105bd108427a.html#ac2eb5ddaa55cebf4ef57105bd108427a',1,'TestNorms(TestNormsData &amp;testnorms_data):&#160;TestNorms.cpp'],['../TestNorms_8hpp_ac2eb5ddaa55cebf4ef57105bd108427a.html#ac2eb5ddaa55cebf4ef57105bd108427a',1,'TestNorms(TestNormsData &amp;testnorms_data):&#160;TestNorms.cpp']]],
+  ['testsymmetry',['TestSymmetry',['../TestSymmetry_8cpp_a7cf2a56404a97d66399f11ee59dc0a38.html#a7cf2a56404a97d66399f11ee59dc0a38',1,'TestSymmetry(SparseMatrix &amp;A, Vector &amp;b, Vector &amp;xexact, TestSymmetryData &amp;testsymmetry_data):&#160;TestSymmetry.cpp'],['../TestSymmetry_8hpp_a7cf2a56404a97d66399f11ee59dc0a38.html#a7cf2a56404a97d66399f11ee59dc0a38',1,'TestSymmetry(SparseMatrix &amp;A, Vector &amp;b, Vector &amp;xexact, TestSymmetryData &amp;testsymmetry_data):&#160;TestSymmetry.cpp']]]
+];

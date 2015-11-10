@@ -1,0 +1,20 @@
+var searchData=
+[
+  ['cg_2ecpp',['CG.cpp',['../CG_8cpp.html',1,'']]],
+  ['cg_5fref_2ecpp',['CG_ref.cpp',['../CG__ref_8cpp.html',1,'']]],
+  ['cgdata_2ehpp',['CGData.hpp',['../CGData_8hpp.html',1,'']]],
+  ['checkaspectratio_2ecpp',['CheckAspectRatio.cpp',['../CheckAspectRatio_8cpp.html',1,'']]],
+  ['checkproblem_2ecpp',['CheckProblem.cpp',['../CheckProblem_8cpp.html',1,'']]],
+  ['computedotproduct_2ecpp',['ComputeDotProduct.cpp',['../ComputeDotProduct_8cpp.html',1,'']]],
+  ['computedotproduct_5fref_2ecpp',['ComputeDotProduct_ref.cpp',['../ComputeDotProduct__ref_8cpp.html',1,'']]],
+  ['computemg_2ecpp',['ComputeMG.cpp',['../ComputeMG_8cpp.html',1,'']]],
+  ['computeprolongation_5fref_2ecpp',['ComputeProlongation_ref.cpp',['../ComputeProlongation__ref_8cpp.html',1,'']]],
+  ['computeresidual_2ecpp',['ComputeResidual.cpp',['../ComputeResidual_8cpp.html',1,'']]],
+  ['computerestriction_5fref_2ecpp',['ComputeRestriction_ref.cpp',['../ComputeRestriction__ref_8cpp.html',1,'']]],
+  ['computespmv_2ecpp',['ComputeSPMV.cpp',['../ComputeSPMV_8cpp.html',1,'']]],
+  ['computespmv_5fref_2ecpp',['ComputeSPMV_ref.cpp',['../ComputeSPMV__ref_8cpp.html',1,'']]],
+  ['computesymgs_2ecpp',['ComputeSYMGS.cpp',['../ComputeSYMGS_8cpp.html',1,'']]],
+  ['computesymgs_5fref_2ecpp',['ComputeSYMGS_ref.cpp',['../ComputeSYMGS__ref_8cpp.html',1,'']]],
+  ['computewaxpby_2ecpp',['ComputeWAXPBY.cpp',['../ComputeWAXPBY_8cpp.html',1,'']]],
+  ['computewaxpby_5fref_2ecpp',['ComputeWAXPBY_ref.cpp',['../ComputeWAXPBY__ref_8cpp.html',1,'']]]
+];
