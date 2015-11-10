@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.10"/>
-<title>HPCG: HPCG: High Performance Conjugate Gradient Benchmark</title>
+<title>HPCG: HPCG: High Performance Conjugate Gradients Benchmark</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -48,6 +48,7 @@ var searchBox = new SearchBox("searchBox", "search",false,'Search');
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li class="current"><a href="index.html"><span>Main&#160;Page</span></a></li>
+      <li><a href="pages.html"><span>Related&#160;Pages</span></a></li>
       <li><a href="annotated.html"><span>Data&#160;Structures</span></a></li>
       <li><a href="files.html"><span>Files</span></a></li>
       <li>
@@ -99,7 +100,7 @@ $(document).ready(function(){initNavTree('index.html','');});
 
 <div class="header">
   <div class="headertitle">
-<div class="title">HPCG: High Performance Conjugate Gradient Benchmark </div>  </div>
+<div class="title">HPCG: High Performance Conjugate Gradients Benchmark </div>  </div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><h1><a class="anchor" id="HPCG_outline"></a>
@@ -134,34 +135,730 @@ Outline</h1>
 </ul>
 <h1><a class="anchor" id="HPCG_intro"></a>
 Introduction</h1>
-<p>HPCG is a self-contained benchmark that generates and solves a synthetic 3D sparse linear system using a local symmetric Gauss-Seidel preconditioned conjugate gradient method.</p>
+<p>HPCG is a self-contained benchmark that generates and solves a synthetic 3D sparse linear system using a multigrid preconditioned (with local symmetric Gauss-Seidel smoother) conjugate gradients method.</p>
 <h1><a class="anchor" id="HPCG_startup"></a>
 Getting started</h1>
 <p>This content is found in the main directory of the HPCG distribution tar file.</p>
 <h2><a class="anchor" id="HPCG_quickstart"></a>
 Quick Start</h2>
-<pre class="fragment"></pre><h2><a class="anchor" id="HPCG_readme"></a>
+<pre class="fragment">NOTE: The instructions in this file assume you are working with a version
+      of the software from the HPCG repository, or have already unpacked
+      the hpcg distribution tar file. We assume you are in the main hpcg 
+      directory.
+
+1) Review the collection of setup files in 'hpcg/setup'.  Determine which of
+   these files is usable for your system, or create a new file of your own
+   with appropriate parameters, starting from an existing file if you like.
+   Note the suffix of the file Make.suffix (e.g., Make.MPI_GCC_OpenMP has the
+   suffix MPI_GCC_OpenMP).
+
+   Example commands: 
+      ls setup
+      cp setup/Make.MPI_GCC_OMP setup/Make.My_MPI_OMP
+      vi setup/Make.My_MPI_OMP
+
+2) Create a build directory under the main hpcg directory (or somewhere else on
+   your system).  Give the directory a meaningful name such as 'My_MPI_OpenMP'.
+
+   Example command:
+      mkdir My_MPI_OpenMP
+
+3) 'cd' to your build directory, and run the configure command located in the
+   main hpcg directory, defining the path and file argument to be the location
+   of the setup file defined in step 1.  Then run 'make'.
+
+   Example commands:
+      cd My_MPI_OpenMP
+      path_to_hpcg/configure My_MPI_OMP
+      make
+
+4) If make is successful, you will have a 'bin' directory containing the files
+   'hpcg.dat' and 'xhpcg'.  'cd' to the bin directory and run the benchmark.
+
+   Example commands:
+      cd bin
+      export OMP_NUM_THREADS 4
+      mpiexec -np 64 ./xhpcg
+
+5) The benchmark has completed execution. This should take a few minutes
+   when running in evaluation mode, and take about 30 minutes in official
+   benchmark mode. If you are running on a production system, you may be able
+   to submit results using the Quick Path option, which executes in minimum time.
+   When the run is complete, you will see a file called 
+   'HPCG-Benchmark[version]_[timestamp].yaml'.  You will also see a log file
+   called 'hpcg_log_[timestamp].txt.  The official results from your run are
+   in the .yaml file.  The final two lines of the file declare whether or not
+   the results are valid, and explain how to report them.
+
+   Example commands:
+      less HPCG-Benchmark-1.1_2014:01:22-22:46:06.yaml
+
+6) If results are valid, you may upload them to http://hpcg-benchmark.org.
+   If results are not valid, do not submit them.
+</pre><h2><a class="anchor" id="HPCG_readme"></a>
 README file</h2>
-<pre class="fragment"></pre><h2><a class="anchor" id="HPCG_installation"></a>
+<pre class="fragment">####################################################
+High Performance Conjugate Gradient Benchmark (HPCG)
+####################################################
+
+:Author: Jack Dongarra and Michael Heroux and Piotr Luszczek
+:Revision: 3.0
+:Date: November 11, 2015
+
+============
+Introduction
+============
+
+HPCG is a software package that performs a fixed number of multigrid preconditioned
+(using a symmetric Gauss-Seidel smoother) conjugate gradient (PCG) iterations using double
+precision (64 bit) floating point values.  
+
+The HPCG rating is is a weighted GFLOP/s (billion floating operations per second) value
+that is composed of the operations performed in the PCG iteration phase over
+the time taken.  The overhead time of problem construction and any modifications to improve
+performance are divided by 500 iterations (the amortization weight) and added to the runtime.
+
+Integer arrays have global and local
+scope (global indices are unique across the entire distributed memory system,
+local indices are unique within a memory image).  Integer data for global/local
+indices have three modes:
+
+* 32/32 - global and local integers are 32-bit
+* 64/32 - global integers are 64-bit, local are 32-bit
+* 64/64 - global and local are 64-bit.
+
+These various modes are required in order to address sufficiently big problems
+if the range of indexing goes above 2^31 (roughly 2.1B), or to conserve storage
+costs if the range of indexing is less than 2^31.
+
+The  HPCG  software  package requires the availibility on your system of an
+implementation of the  Message Passing Interface (MPI) if enabling the MPI
+build of HPCG, and a compiler that supports OpenMP syntax. An implementation
+compliant with MPI version 1.1 is sufficient.
+
+============
+Installation
+============
+
+See the file ``INSTALL`` in this directory.
+
+==========
+Valid Runs
+==========
+
+HPCG can be run in just a few minutes from start to finish.  However, official
+runs must be at least 1800 seconds (30 minutes) as reported in the output file.
+The Quick Path option is an exception for machines that are in production mode
+prior to broad availability of an optimized version of HPCG 3.0 for a given platform.
+In this situation (which should be confirmed by sending a note to the HPCG Benchmark
+owners) the Quick Path option can be invoked by setting the run time parameter equal
+to 0 (zero).
+
+A valid run must also execute a problem size that is large enough so that data
+arrays accessed in the CG iteration loop do not fit in the cache of the device
+in a way that would be unrealistic in a real application setting.  Presently this
+restriction means that the problem size should be large enough to occupy a
+significant fraction of "main memory", at least 1/4 of the total.
+
+Future memory system architectures may require restatement of the specific memory
+size requirements.  But the guiding principle will always be that the problem
+size should reflect what would be reasonable for a real sparse iterative solver.
+
+
+=============
+Documentation
+=============
+
+The source code documentation can be generated with a Doxygen (version 1.8 or
+newer). In this directory type:
+
+    doxygen tools/hpcg.dox
+
+Doxygen will then generate various output formats in the ``out`` directory.
+
+======
+Tuning
+======
+
+See the file ``TUNING`` in this directory.
+
+====
+Bugs
+====
+
+Known problems and bugs with this release are documented in the file
+``BUGS``.
+
+===================
+Further information
+===================
+
+Check out  the website  http://www.hpcg-benchmark.org/ for the latest
+information.
+</pre><h2><a class="anchor" id="HPCG_installation"></a>
 Installation Instructions</h2>
-<pre class="fragment"></pre><h2><a class="anchor" id="HPCG_tuning"></a>
+<pre class="fragment">####################################################
+High Performance Conjugate Gradient Benchmark (HPCG)
+####################################################
+
+:Author: Jack Dongarra and Michael Heroux and Piotr Luszczek
+:Revision: 3.0
+:Date: November 11, 2015
+
+=================
+Clone from GitHub
+=================
+The official HPCG repository is on GitHub.com.  You may fork the repository from here:
+
+https://github.com/hpcg-benchmark/hpcg
+
+===================
+Download and Unpack (only if you did not clone from GitHub.com)
+===================
+
+Retrieve the tar-gzip file, from http://hpcg-benchmark.org
+
+then uncompress it with:
+
+    gunzip hpcg.tar.gz; tar -xvf hpcg.tar
+
+this  will create  an ``hpcg`` directory, that  we call  the top-level directory
+in the text below.
+
+=============
+Configuration
+=============
+
+HPCG uses a make-compatible file for configuring the compilers, linkers, and
+their command line flags.
+
+Create a file ``Make.&lt;arch&gt;`` in the ``setup`` directory right under the
+top-level  directory. Suffix ``&lt;arch&gt;`` should be a name that you choose for
+your system.  To make the process easier, you may want to re-use one of the
+example files contained already in the ``setup`` directory.  The
+``Make.&lt;arch&gt;`` file contains the command names of the compilers and linkers
+together with their options for using special directories and linking with
+libraries as well as their paths that are to be used for building the binary.
+
+The most important variables that need to be set in ``Make.&lt;arch&gt;`` are:
+
+* ``MPdir`` specifies the path to where the MPI installation resides. For some
+  MPI implementations, using the MPI-enabled compiler (such as ``mpicxx``) is
+  sufficient and it is not required specified any MPI installation paths. This
+  variable can be used to setup the ``MPinc`` and ``MPlib`` variables.
+
+* ``MPinc`` specifies the path to include directories with MPI header files. A
+  common setting here would be ``MPinc = $(MPdir)/include``, provided that the
+  ``MPdir`` variable was set properly.
+
+* ``MPlib`` specifies the path to directories with MPI library files. A common
+  setting here would be ``MPlib = $(MPdir)/lib``, provided that the ``MPdir``
+  variable was set properly.
+
+* ``HPCG_OPTS`` specifies additional compiler options for compiling the HPCG
+  source files. These options might include optimization, debugging, or tuning
+  flags.
+
+* ``CXX`` specifies the name of the C++ compiler for compiling the code. It
+  should be a C++ that supports a subset of STL that is used in HPCG as well as
+  the subset of constructs used in the MPI standard.
+
+* ``CXXFLAGS`` specifies the flags to be used when invoking the C++ compiler.
+  These might include optimization and profiling options.
+
+* ``LINKER`` specifies the linker capable of linking C++ programs that include
+  MPI calls.
+
+* ``LINKERFLAGS`` specifies the flags passed to the linker that might indicate
+  directories where to look for standard C++ and MPI libraries.
+
+HPCG supports in-source and out-of-source builds. In the case of the former,
+the object files and the binary reside in the same directory structure as the
+source files. There is no need for a seperate configuration step and the reader
+may skip the the Build section.
+
+In the latter case, a seperate directory is created to hold the object and
+binary executable files.  For example, create a custom directory, ``build`` in
+this example, for the results of compilation and linking::
+
+    mkdir build
+
+Next, go this new directory and use the ``configure`` script to create the
+build infrastructure:
+
+    cd build
+    /path/to/hpcg/configure &lt;arch&gt;
+
+Notice that you have to give a absolute or relative path to the ``configure``
+shell script so that the location of the source files can be discovered
+automatically. 
+
+&lt;arch&gt; is the suffix of the setup file you created in the directory hpcg/setup.
+Sample setup files are found in the hpcg/setup directory.
+
+=====
+Build
+=====
+
+For in-source builds, while in the top-level directory, simply type::
+
+    make path/to/setup/file
+
+For the out-of-source builds, go to the ``build`` directory and type ``make``.
+
+In both cases, the executable called ``xhpcg`` should be created in the ``bin``
+directory.
+
+=============
+Example Build
+=============
+
+As an example, let's use a Linux cluster and create a file called
+``Make.Linux`` in the ``setup`` directory right under the top-level directory.
+
+For in-source build, we type ``make setup/Make.Linux`` which creates the executable
+file called ``bin/xhpcg``.
+
+For out-of-source build, we create the build directory called ``build_Linux``
+and go to that direcotry::
+
+    mkdir build_Linux
+    cd build_Linux
+
+Then, while in the ``build_Linux`` directory we type::
+
+    /path/to/hpcg/configure Linux
+    make
+
+This creates the executable file ``bin/xhpcg``.
+
+====
+Test
+====
+
+For a quick check, go to the ``bin`` directory and run the HPCG executable as
+follows::
+
+    mpirun -np 8 xhpcg
+
+Note that this will use the default ``hpcg.dat`` file. If you'd like to change
+the size of local dimensions of the problem to NX=32, NY=24, NZ=16 then run the
+following::
+
+    mpirun -np 8 xhpcg 32 24 16
+
+You can also specific size and runtime parameters using --nx, --ny, --nz, --rt.
+For example, for specifying the local grid dimensions to be NX=NY=NZ=16, and
+the timed phase execution limit of 30 minutes (1800 seconds) you can use
+
+    mpirun -np 4 xhpcg --nx=16 --rt=1800
+
+
+======
+Tuning
+======
+
+Most of the performance  parameters can be tuned by modifying the input file
+``hpcg.dat``. See the file ``TUNING`` in the top-level directory.
+
+
+====================
+Compile Time Options
+====================
+
+At the end of the "model" ``Make.&lt;arch&gt;``, the  user  is given the opportunity to
+compile the software with some specific compile options.  The list of this
+options and their meaning are:
+
+* Compile with modest debugging turned on::
+
+    -DHPCG_DEBUG
+
+* Compile with voluminous debugging information turned on::
+
+    -DHPCG_DETAILED_DEBUG
+
+* Compile with MPI disabled::
+
+    -DHPCG_NO_MPI
+
+* Compile without OpenMP enabled::
+
+    -DHPCG_NO_OPENMP
+
+* Enable detail timers::
+
+    -DHPCG_DETAILED_TIMING
+
+
+By default HPCG will:
+
+* Turn on MPI support.
+* Turn on OpenMP support.
+* not display detailed timing information.
+
+===================
+Further information
+===================
+ 
+Check out  the website  http://hpcg-benchmark.org/ for the latest information.
+</pre><h2><a class="anchor" id="HPCG_tuning"></a>
 Tuning HPCG</h2>
-<pre class="fragment"></pre><h1><a class="anchor" id="HPCG_details"></a>
+<pre class="fragment">==============================================================
+Performance tuning and setting up the input data file hpcg.dat
+==============================================================
+ 
+Current as of release HPCG - 3.0 - November 11, 2015
+
+Check  the  website  http://hpcg-benchmark.org/ for  the latest
+information.
+
+After  building  the executable hpcg_build/bin/xhpcg, (where hpcg_build is your
+build directory for HPCG) one  may want  to  modify the
+input  data  file  hpcg.dat.  This file should  reside  in  the  same directory
+as  the  executable hpcg_build/bin/xhpcg.   An  example  hpcg.dat  file is provided
+by default.  This  file  contains  information about the problem sizes,
+machine configuration,  and  algorithm features to be used by the executable.
+It is 4 lines long. All the selected parameters  will  be  printed in the
+output generated by the executable.
+
+================================
+Description of the hpcg.dat file
+================================
+
+* Line 1: (unused) Typically  one  would  use this line for its own good. For
+example, it could be used to summarize the con- tent of the input file. By
+default this line reads:
+ 
+HPCG benchmark input file
+ 
+* Line 2: (unused) same as Line 1. By default, this line reads:
+ 
+Sandia National Laboratories; University of Tennessee, Knoxville
+ 
+* Line 3: This line specifies the local (to an MPI process) dimensions of the
+problem. By default, this line reads:
+
+104 104 104
+
+which means that each MPI process will be computing a solution for a cube of
+size 104 points.
+
+* Line 4: This line specifies the number of seconds of how long the timed
+portion of the benchmark should run. By default, this line reads:
+
+60
+
+which means that the timed portion of the benchmark will run 1 minute.
+This length of time is not sufficient for submitting an official run
+but does give sufficient data for tuning the benchmark in most cases.
+</pre><h1><a class="anchor" id="HPCG_details"></a>
 Details about HPCG</h1>
 <h2><a class="anchor" id="HPCG_history"></a>
 Code History</h2>
-<pre class="fragment"></pre><h2><a class="anchor" id="HPCG_bugs"></a>
+<pre class="fragment">####################################################
+High Performance Conjugate Gradient Benchmark (HPCG)
+####################################################
+
+:Author: Jack Dongarra and Michael Heroux and Piotr Luszczek
+:Revision: 3.0
+:Date: November 11, 2015
+
+===============
+History of HPCG
+===============
+
+-----------
+Version 3.0
+-----------
+
+* Added problem generation as a timed portion of the benchmark.  This time is now
+  added to any time spent optimizing data structures and counted as overhead when
+  computing the official GFLOP/s rating.  The total overhead time is divided by 500
+  to amortize its cost over 500 iterations.
+
+* Added memory usage counting and reporting.
+
+* Added memory bandwidth measurement and reporting.
+
+* Added a "Quick Path" option to make obtaining results on production systems easier.
+  With this option, obtaining a rating will take only a few minutes.  This option also
+  makes profiling and debugging easier.  The Quick Path option is invoked by setting the
+  run time to zero, either in hpcg.dat or by using the --rt=0 option.
+
+* Added a command line option (--rt=) to specify the run time.
+
+* Made a few small changes to support easier builds on MS Windows.
+
+* Changed the way the residual variance is computed to make sure it is zero if all
+  residual values are identical.
+
+* Changed the order of array allocation in the reference code in order to improve 
+  performance.
+
+* Set the minimum iteration count for the optimized run to be the same as what is 
+  used in the reference run.
+
+-----------
+Version 2.4
+-----------
+
+* Fixed (again) the FLOP count for DDOT and WAXPBY.  We forgot that the 
+  preamble is called many times.
+
+-----------
+Version 2.3
+-----------
+
+* Fixed the FLOP count for DDOT and WAXPBY.  The operations in the preamble were
+  not being accounted for.
+
+-----------
+Version 2.2
+-----------
+
+* Reduced the penalty for optimization overhead by a factor of 10 (amortized over 10
+  sets of 50 reference iterations.
+* Fixed a bug that did not account for increased iterations that can occur with
+  multicoloring reorderings.
+* Fixed numerous other small bugs reported by HPCG users.
+
+-----------
+Version 2.1
+-----------
+
+* Fixed a small but important bug in ComputeProlongation_ref.cpp (- sign should be + sign).
+
+-----------
+Version 2.0
+-----------
+
+* Added support for a synthetic multigrid V cycle.  Parameters include
+  the number of levels in the the grid hierarchy, number of pre and
+  post smoother steps.
+* Refactored data classes to support needs for recursion in V cycle.
+* Made simple modifications to make compilation on MS Windows easier.
+  This includes changing the format of output files to remove colons.
+
+-----------
+Version 1.1
+-----------
+
+* Added a simple code for users remove in order to indicate whether
+  optimization was done for dot-product, SPMV, SYMGS, or WAXPBY.
+
+* Fixed a problem with computing the variance of results from multiple runs.
+
+-----------
+Version 1.0
+-----------
+
+* Changed the diagonal entry from 27 to 26 to influence convergence rate.
+
+* Changed license file (COPYRIGHT) from 4-clause BSD (original BSD) to 3-clause
+  BSD (modified BSD)
+
+* Added a line to the input file (hpcg.dat) that allows to specify time to run
+  the benchmark.
+
+-----------
+Version 0.5
+-----------
+
+* Improved the formula used for scaling of departure of symmetry
+
+-----------
+Version 0.4
+-----------
+
+* Fixed bugs in integer computations where intermediate 32-bit
+  integer computations resulted in values that exceeded the
+  32-bit range and gave incorrect results.
+
+* Fixed the computation of the number of CG set runs to take
+  into account varying timing results across MPI processes.
+
+-----------
+Version 0.3
+-----------
+
+* Given out to friendly testers.
+
+* Includes Doxygen output.
+
+* Numerous small changes.
+
+* Substantially improved output.
+
+* Tested on large systems.
+
+-----------
+Version 0.2
+-----------
+* Given out to "friends".
+
+* Numerous small changes.
+
+
+-----------
+Version 0.1
+-----------
+
+* Added local symmetric Gauss-Seidel preconditioning.
+
+* Changed global geometry to be true 3D.  Previously was a beam (subdomains
+  were stacked only in the z dimension).
+
+* Introduced three global/local index modes: 32/32, 64/32, 64/64 to handle all
+  problem sizes.
+
+* Changed execution strategy to perform multiple runs with just a few
+  iterations per run.
+
+* Added infrastructure and rules for user adaptation of kernels for performance
+  optimization.
+
+* Added benchmark modification and reporting rules.
+
+* Changed directory and file layout to mimic HPL layouts where appropriate.
+
+================
+History of HPCCG
+================
+
+--------------------------
+NAME CHANGE: HPCCG to HPCG
+--------------------------
+
+* The name was changed from HPCCG to HPCG without any code changes.
+
+-----------
+Version 1.0
+-----------
+
+* Released as part of Mantevo Suite 1.0, December 2012.
+
+-----------
+Version 0.5
+-----------
+
+* Added timing for Allreduce calls in MPI mode, printing min/max/avg times.
+
+* Set the solver tolerance to zero to make all solves take ``max_iter``
+  iterations.
+
+* Changed accumulator to a local variable for ``ddot``.  It seems to help
+  dual-core performance.
+
+-----------
+Version 0.4
+-----------
+
+* Made total_nnz a "long long" so that MFLOP numbers were valid
+  when the nonzero count is  more than 2^31.
+
+-----------
+Version 0.3
+-----------
+
+* Fixed a performance bug in ``make_local_matrix.cpp`` that was very noticeable
+  when the fraction of off-processor grid points was large.
+
+-----------
+Version 0.2
+-----------
+
+* Fixed bugs related to turning MPI compilation off.
+
+* Added more text to README to improve understanding.
+
+* Added new ``Makfile.x86linux.gcc`` for non-opteron systems.
+
+* Made ``MPI_Wtime`` the default timer when in MPI mode.
+
+-----------
+Version 0.1
+-----------
+
+HPCCG (Original version) was written as a teaching code for illustrating the
+anatomy of a distributed memory parallel sparse iterative solver for new
+research students and junior staff members.  March 2000.
+</pre><h2><a class="anchor" id="HPCG_bugs"></a>
 Known Bugs</h2>
-<pre class="fragment"></pre><h2><a class="anchor" id="HPCG_todo"></a>
+<pre class="fragment">==============================================================
+ List of the known problems with the HPCG software
+
+ Current as of release HPCG - 3.0 - November 11, 2015
+==============================================================
+- No known bugs
+
+==============================================================
+ 
+==============================================================
+</pre><h2><a class="anchor" id="HPCG_todo"></a>
 Next Project Efforts</h2>
-<pre class="fragment"></pre><h2><a class="anchor" id="HPCG_copyright"></a>
+<pre class="fragment">==============================================================
+ High Performance Conjugate Gradients (HPCG) Benchmark
+ HPCG - 3.0 - November 11, 2015
+==============================================================
+
+- Add support for derived MPI Communicators (other than MPI_COMM_WORLD)
+
+==============================================================
+</pre><h2><a class="anchor" id="HPCG_copyright"></a>
 Copyright Statement</h2>
-<pre class="fragment"></pre> </div></div><!-- contents -->
+<pre class="fragment">======================================================================
+ -- High Performance Conjugate Gradients (HPCG) Benchmark 
+    HPCG - 3.0 - November 11, 2015
+
+    Michael A. Heroux
+    Scalable Algorithms Group, Center for Computing Research 
+    Sandia National Laboratories, Albuquerque, NM
+
+    Piotr Luszczek
+    Jack Dongarra
+    University of Tennessee, Knoxville
+    Innovative Computing Laboratory
+    (C) Copyright 2013 All Rights Reserved
+
+ -- Copyright notice and Licensing terms:
+
+ Redistribution  and  use in  source and binary forms, with or without
+ modification, are  permitted provided  that the following  conditions
+ are met:
+
+ 1. Redistributions  of  source  code  must retain the above copyright
+ notice, this list of conditions and the following disclaimer.
+
+ 2. Redistributions in binary form must reproduce  the above copyright
+ notice, this list of conditions,  and the following disclaimer in the
+ documentation and/or other materials provided with the distribution.
+
+ 3. The name of the  University,  the name of the  Laboratory,  or the
+ names  of  its  contributors  may  not  be used to endorse or promote
+ products  derived   from   this  software  without  specific  written
+ permission.
+
+ -- Disclaimer:
+
+ THIS  SOFTWARE  IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES,  INCLUDING,  BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE UNIVERSITY
+ OR  CONTRIBUTORS  BE  LIABLE FOR ANY  DIRECT,  INDIRECT,  INCIDENTAL,
+ SPECIAL,  EXEMPLARY,  OR  CONSEQUENTIAL DAMAGES  (INCLUDING,  BUT NOT
+ LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ DATA OR PROFITS; OR BUSINESS INTERRUPTION)  HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT,  STRICT LIABILITY,  OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+======================================================================
+</pre> </div></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated on Mon Nov 9 2015 19:25:56 for HPCG by
+    <li class="footer">Generated on Mon Nov 9 2015 19:48:12 for HPCG by
     <a href="http://www.doxygen.org/index.html">
     <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.8.10 </li>
   </ul>

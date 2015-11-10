@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['printyaml',['printYAML',['../classYAML__Element_a3ad6a8bbd5ada38d27a8a27ee7160ab3.html#a3ad6a8bbd5ada38d27a8a27ee7160ab3',1,'YAML_Element']]]
+  ['replacematrixdiagonal',['ReplaceMatrixDiagonal',['../SparseMatrix_8hpp_ae9f9a4ad51eb06304774210f7679c5c9.html#ae9f9a4ad51eb06304774210f7679c5c9',1,'SparseMatrix.hpp']]],
+  ['reportresults',['ReportResults',['../ReportResults_8cpp_a201294488216595fcd5660adee5fc0cc.html#a201294488216595fcd5660adee5fc0cc',1,'ReportResults.cpp']]]
 ];

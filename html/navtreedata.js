@@ -1,7 +1,7 @@
 var NAVTREE =
 [
   [ "HPCG", "index.html", [
-    [ "HPCG: High Performance Conjugate Gradient Benchmark", "index.html", [
+    [ "HPCG: High Performance Conjugate Gradients Benchmark", "index.html", [
       [ "Outline", "index.html#HPCG_outline", null ],
       [ "Introduction", "index.html#HPCG_intro", null ],
       [ "Getting started", "index.html#HPCG_startup", [
@@ -17,6 +17,8 @@ var NAVTREE =
         [ "Copyright Statement", "index.html#HPCG_copyright", null ]
       ] ]
     ] ],
+    [ "_Footer", "md__Footer.html", null ],
+    [ "Home", "md_Home.html", null ],
     [ "Data Structures", "annotated.html", [
       [ "Data Structures", "annotated.html", "annotated_dup" ],
       [ "Data Structure Index", "classes.html", null ],
@@ -43,7 +45,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "CGData_8hpp.html",
-"structGeometry__STRUCT.html#a86edcfc9fe791b2a97abed3e196b16e8"
+"globals_type.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

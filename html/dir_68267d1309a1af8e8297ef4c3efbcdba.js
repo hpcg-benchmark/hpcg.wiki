@@ -51,7 +51,7 @@ var dir_68267d1309a1af8e8297ef4c3efbcdba =
     [ "Geometry.hpp", "Geometry_8hpp.html", "Geometry_8hpp" ],
     [ "hpcg.hpp", "hpcg_8hpp.html", "hpcg_8hpp" ],
     [ "init.cpp", "init_8cpp_source.html", null ],
-    [ "main.cpp", "main_8cpp.html", "main_8cpp" ],
+    [ "main.cpp", "src_2main_8cpp_source.html", null ],
     [ "MGData.hpp", "MGData_8hpp.html", "MGData_8hpp" ],
     [ "MixedBaseCounter.cpp", "MixedBaseCounter_8cpp_source.html", null ],
     [ "MixedBaseCounter.hpp", "MixedBaseCounter_8hpp_source.html", null ],

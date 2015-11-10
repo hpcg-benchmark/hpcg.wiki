@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['scalevectorvalue',['ScaleVectorValue',['../Vector_8hpp_abf681a99b795e88dcf88d10080eab74e.html#abf681a99b795e88dcf88d10080eab74e',1,'Vector.hpp']]],
-  ['setuphalo',['SetupHalo',['../SetupHalo_8cpp_a875bd301fa558b4f918c63700f0daa60.html#a875bd301fa558b4f918c63700f0daa60',1,'SetupHalo.cpp']]],
-  ['setuphalo_5fref',['SetupHalo_ref',['../SetupHalo__ref_8cpp_a97cc85f0145af44d0a2f63d6bb11fbdf.html#a97cc85f0145af44d0a2f63d6bb11fbdf',1,'SetupHalo_ref.cpp']]]
+  ['testcg',['TestCG',['../TestCG_8cpp_af406bcc7b65c52845651359bdd6fd697.html#af406bcc7b65c52845651359bdd6fd697',1,'TestCG(SparseMatrix &amp;A, CGData &amp;data, Vector &amp;b, Vector &amp;x, TestCGData &amp;testcg_data):&#160;TestCG.cpp'],['../TestCG_8hpp_af406bcc7b65c52845651359bdd6fd697.html#af406bcc7b65c52845651359bdd6fd697',1,'TestCG(SparseMatrix &amp;A, CGData &amp;data, Vector &amp;b, Vector &amp;x, TestCGData &amp;testcg_data):&#160;TestCG.cpp']]],
+  ['testnorms',['TestNorms',['../TestNorms_8cpp_ac2eb5ddaa55cebf4ef57105bd108427a.html#ac2eb5ddaa55cebf4ef57105bd108427a',1,'TestNorms(TestNormsData &amp;testnorms_data):&#160;TestNorms.cpp'],['../TestNorms_8hpp_ac2eb5ddaa55cebf4ef57105bd108427a.html#ac2eb5ddaa55cebf4ef57105bd108427a',1,'TestNorms(TestNormsData &amp;testnorms_data):&#160;TestNorms.cpp']]],
+  ['testsymmetry',['TestSymmetry',['../TestSymmetry_8cpp_a7cf2a56404a97d66399f11ee59dc0a38.html#a7cf2a56404a97d66399f11ee59dc0a38',1,'TestSymmetry(SparseMatrix &amp;A, Vector &amp;b, Vector &amp;xexact, TestSymmetryData &amp;testsymmetry_data):&#160;TestSymmetry.cpp'],['../TestSymmetry_8hpp_a7cf2a56404a97d66399f11ee59dc0a38.html#a7cf2a56404a97d66399f11ee59dc0a38',1,'TestSymmetry(SparseMatrix &amp;A, Vector &amp;b, Vector &amp;xexact, TestSymmetryData &amp;testsymmetry_data):&#160;TestSymmetry.cpp']]]
 ];

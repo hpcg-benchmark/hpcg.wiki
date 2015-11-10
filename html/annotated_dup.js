@@ -5,6 +5,7 @@ var annotated_dup =
     [ "HPCG_Params_STRUCT", "structHPCG__Params__STRUCT.html", "structHPCG__Params__STRUCT" ],
     [ "MGData", "structMGData__STRUCT.html", "structMGData__STRUCT" ],
     [ "MixedBaseCounter", "classMixedBaseCounter.html", "classMixedBaseCounter" ],
+    [ "Page", "classPage.html", "classPage" ],
     [ "SparseMatrix", "structSparseMatrix__STRUCT.html", "structSparseMatrix__STRUCT" ],
     [ "TestCGData", "structTestCGData__STRUCT.html", "structTestCGData__STRUCT" ],
     [ "TestNormsData", "structTestNormsData__STRUCT.html", "structTestNormsData__STRUCT" ],

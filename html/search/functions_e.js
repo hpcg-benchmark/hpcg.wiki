@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['writeproblem',['WriteProblem',['../WriteProblem_8cpp_abcafabb53be568a4bd5f222a37385d18.html#abcafabb53be568a4bd5f222a37385d18',1,'WriteProblem.cpp']]]
+  ['yaml_5fdoc',['YAML_Doc',['../classYAML__Doc_a35c46d28b5a5a23086bd24c817ee1a4a.html#a35c46d28b5a5a23086bd24c817ee1a4a',1,'YAML_Doc']]],
+  ['yaml_5felement',['YAML_Element',['../classYAML__Element.html#aa249933ddf79ddb57ab993ab993e5810',1,'YAML_Element::YAML_Element()'],['../classYAML__Element.html#aa0b08e426e234eeb99ba64483d0479c7',1,'YAML_Element::YAML_Element(const std::string &amp;key_arg, const std::string &amp;value_arg)']]]
 ];

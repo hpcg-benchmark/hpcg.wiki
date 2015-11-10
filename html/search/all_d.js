@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['p',['p',['../structCGData__STRUCT.html#a6ec4919ebed7912d05911856b7a51c60',1,'CGData_STRUCT']]],
-  ['pass',['pass',['../structTestNormsData__STRUCT.html#a6778bc31129c9af3c96eb52968c1bda6',1,'TestNormsData_STRUCT']]],
-  ['printyaml',['printYAML',['../classYAML__Element_a3ad6a8bbd5ada38d27a8a27ee7160ab3.html#a3ad6a8bbd5ada38d27a8a27ee7160ab3',1,'YAML_Element']]]
+  ['optimizationdata',['optimizationData',['../structMGData__STRUCT_a9231aa78d3dc95dcb689b1841fc293e6.html#a9231aa78d3dc95dcb689b1841fc293e6',1,'MGData_STRUCT::optimizationData()'],['../structVector__STRUCT_ac00ae02ce5d5d0be9a4c656938e04ce5.html#ac00ae02ce5d5d0be9a4c656938e04ce5',1,'Vector_STRUCT::optimizationData()']]],
+  ['optimizeproblem',['OptimizeProblem',['../OptimizeProblem_8cpp_a35c4efc8668d98169ae9bb06783009b0.html#a35c4efc8668d98169ae9bb06783009b0',1,'OptimizeProblem.cpp']]],
+  ['optimizeproblem_2ecpp',['OptimizeProblem.cpp',['../OptimizeProblem_8cpp.html',1,'']]]
 ];

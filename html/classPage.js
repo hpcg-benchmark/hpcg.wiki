@@ -1,0 +1,28 @@
+var classPage =
+[
+    [ "getBodyAttributes", "classPage.html#aa14da43cfcab281e3e082409da103b42", null ],
+    [ "getInlineScripts", "classPage.html#ad9bb2169aba0ff250ca46d85d51aa7c1", null ],
+    [ "getInlineStyles", "classPage.html#ab0daddd33f8984f5b6ba3a50a402056b", null ],
+    [ "getNav", "classPage.html#a99a3848d72b962e14f551d0c4b5d6d5c", null ],
+    [ "getNavIdentifier", "classPage.html#a409ff58ca292ece6aa0facad4395fe96", null ],
+    [ "getPageIdentifier", "classPage.html#adaff3afe934b85bf986a9b655e514381", null ],
+    [ "getPageTitle", "classPage.html#ae5b7e5d985aec2e9a88767069ff7240c", null ],
+    [ "getPathToWebRoot", "classPage.html#ab92effe59ed3a144b725862dd4e0cc64", null ],
+    [ "getStyleSheet", "classPage.html#a1cee09132fa953b0f1276c0f44da2a21", null ],
+    [ "setBodyAttributes", "classPage.html#ae6882d13f2129a1a77e4598747834ae8", null ],
+    [ "setInlineScripts", "classPage.html#ad64804bfc212ac9b1eabdc0b294d2f7d", null ],
+    [ "setInlineStyles", "classPage.html#a78641bdad86ec46603b0f607f24aa322", null ],
+    [ "setNavIdentifier", "classPage.html#a493342807185cfa83a326e63e9fdc47a", null ],
+    [ "setPageIdentifier", "classPage.html#a92fa27af4e9b65a027072a8ad5463e1e", null ],
+    [ "setPageTitle", "classPage.html#a18115943fb51f34988db09a256ebab6e", null ],
+    [ "setPathToWebRoot", "classPage.html#aaaa788c6cb3ca393b5d09b71059fbcb5", null ],
+    [ "setStyleSheet", "classPage.html#aabc1b07fbb01eda16080828dd32507ce", null ],
+    [ "$bodyAttributes", "classPage.html#ada489322b3ce30b41cc4a595a8ddb250", null ],
+    [ "$inlineScripts", "classPage.html#a1728453b44ab5125f2064d0e17845866", null ],
+    [ "$inlineStyles", "classPage.html#a4f83192a21899034c9a83137c35f28f2", null ],
+    [ "$navIdentifier", "classPage.html#adfbbd7d56046aaf2e5e54cda0182b68d", null ],
+    [ "$pageIdentifier", "classPage.html#a7fb61a3ebb11dfc5e992fa808e7fa59c", null ],
+    [ "$pageTitle", "classPage.html#a5978cb831fd65e77161f3c24f3b5e598", null ],
+    [ "$pathToWebRoot", "classPage.html#a7a19df42a7a71938ceff97c3d5f7ef3d", null ],
+    [ "$styleSheet", "classPage.html#ad2c6773ba00054d8fc6d9f600a935ee0", null ]
+];
