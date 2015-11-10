@@ -1,0 +1,3 @@
+The hpcg.wiki should be cloned underneath the hpcg repository, in hpcg/out where out is listed in .gitignore for hpcg.
+Once this clone is in place, run doxygen on hpcg.dox: doxygen hpcg.dox
+Then commit the change to hpcg.wiki master.
