@@ -13,6 +13,6 @@ HPCG is a complete, stand-alone code that measures the performance of basic oper
 
 The reference implementation of HPCG is written in C++ with MPI and OpenMP support.
 
-Doxygen-generated source documentation is located [here](html/index.html).
+Doxygen-generated source documentation is located [here](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/hpcg-benchmark/hpcg/html/index.html).
 
 NOTE: The reference implementation of HPCG should not be used for benchmarking or analysis.  Vendor versions of HPCG exist for all major computing platforms.  See [http://hpcg-benchmark.org](http://hpcg-benchmark.org) for links to these versions.
