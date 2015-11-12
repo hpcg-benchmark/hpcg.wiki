@@ -1,6 +1,6 @@
 Note: The main HPCG website is [http://hpcg-benchmark.org](http://hpcg-benchmark.org).
 
-Announcement: HPCG 3.0 is released.  It can be downloaded from the HPCG website or by checking out the HPCG-release-3-0-0 branch from the repository.
+**Announcement:** HPCG 3.0 is released.  It can be downloaded from the HPCG website or by checking out the HPCG-release-3-0-0 branch from the repository.
 
 
 The HPCG (High Performance Conjugate Gradients) Benchmark project is an effort to create a complementary metric for ranking high performance computing systems alongside the High Performance LINPACK (HPL) benchmark, that is currently used by the TOP500 benchmark. The computational and data access patterns of HPL represent only a small portion of HPC applications. HPCG is designed to exercise computational and data access patterns that more closely match a different and broad set of important applications, and to give incentive to computer system designers to invest in capabilities that will have impact on the collective performance of these applications.
